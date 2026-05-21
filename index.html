@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joki wildstore | Push Rank Aman & Cepat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --card-hover: #1f2937;
+      --border: #1e293b;
+      --text: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #d97706;
+      --mythic: #ec4899;
+      --legend: #f97316;
+      --epic: #8b5cf6;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    h1,h2,h3 { font-family: 'Rajdhani', sans-serif; font-weight: 700; }
+    
+    /* Header */
+    header { padding: 20px 0; border-bottom: 1px solid var(--border); }
+    .nav { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 26px; font-weight: 700; color: var(--accent); font-family: 'Rajdhani'; }
+    .logo i { margin-right: 8px; }
+    .nav-links a { color: var(--text-secondary); text-decoration: none; margin-left: 25px; font-weight: 500; }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 80px 0; text-align: center; position: relative; overflow: hidden; }
+    .hero::before {
+      content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(245,158,11,0.1) 0%, transparent 70%);
+      z-index: 0;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .badge {
+      display: inline-block; background: rgba(245,158,11,0.1); color: var(--accent);
+      padding: 8px 20px; border-radius: 50px; font-weight: 600; font-size: 14px; margin-bottom: 20px;
+      border: 1px solid rgba(245,158,11,0.3);
+    }
+    .hero h1 { font-size: 52px; line-height: 1.1; margin-bottom: 20px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { font-size: 18px; color: var(--text-secondary); max-width: 650px; margin: 0 auto 35px; }
+    .btn {
+      display: inline-block; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #000; padding: 16px 35px; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 16px; font-family: 'Rajdhani'; transition: 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(245,158,11,0.4); }
+    .btn i { margin-right: 8px; }
+
+    /* Section */
+    section { padding: 90px 0; }
+    .section-title { text-align: center; font-size: 36px; margin-bottom: 15px; }
+    .section-title span { color: var(--accent); }
+    .section-subtitle { text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 60px; }
+
+    /* Paket Rank */
+    .paket-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+    .paket-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 30px;
+      transition: 0.3s; position: relative; overflow: hidden;
+    }
+    .paket-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+    .paket-card.popular { border: 2px solid var(--accent); }
+    .popular-tag {
+      position: absolute; top: 15px; right: -30px; background: var(--accent); color: #000;
+      padding: 5px 40px; font-size: 12px; font-weight: 700; transform: rotate(45deg);
+    }
+    .rank-icon { font-size: 40px; margin-bottom: 15px; }
+    .rank-epic { color: var(--epic); }
+    .rank-legend { color: var(--legend); }
+    .rank-mythic { color: var(--mythic); }
+    .paket-card h3 { font-size: 24px; margin-bottom: 10px; }
+    .paket-desc { color: var(--text-secondary); font-size: 14px; margin-bottom: 20px; min-height: 40px; }
+    .harga { font-size: 28px; font-weight: 700; color: var(--accent); margin-bottom: 5px; }
+    .harga span { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+    .fitur { list-style: none; margin: 25px 0; }
+    .fitur li { margin-bottom: 10px; font-size: 14px; }
+    .fitur li i { color: var(--accent); margin-right: 8px; }
+
+    /* Keunggulan */
+    .benefit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+    .benefit-item { text-align: center; }
+    .benefit-icon {
+      width: 60px; height: 60px; background: rgba(245,158,11,0.1); color: var(--accent);
+      border-radius: 16px; display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin: 0 auto 20px;
+    }
+    .benefit-item h3 { font-size: 20px; margin-bottom: 10px; }
+    .benefit-item p { color: var(--text-secondary); font-size: 15px; }
+
+    /* Form Order */
+    .form-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 40px; max-width: 700px; margin: 0 auto; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 14px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; color: var(--text); font-family: inherit; font-size: 15px;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+    .btn-submit { width: 100%; background: #25d366; color: white; font-size: 16px; border: none; cursor: pointer; }
+    .btn-submit:hover { background: #1da851; }
+
+    /* Testimoni */
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+    .testi-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 25px; }
+    .testi-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+    .testi-avatar { width: 50px; height: 50px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+    .testi-name { font-weight: 700; font-family: 'Rajdhani'; }
+    .testi-rank { font-size: 13px; color: var(--mythic); font-weight: 600; }
+    .testi-text { color: var(--text-secondary); font-size: 15px; }
+    .stars { color: var(--accent); margin-bottom: 10px; }
+
+    footer { text-align: center; padding: 50px 0; color: var(--text-secondary); border-top: 1px solid var(--border); font-size: 14px; }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 36px; }
+      .nav-links { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="logo"><i class="fa-solid fa-crown"></i>Joki Wildstore</div>
+      <div class="nav-links">
+        <a href="#paket">Harga</a>
+        <a href="#keunggulan">Garansi</a>
+        <a href="#order">Order</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-content">
+        <div class="badge"><i class="fa-solid fa-shield-halved"></i> 100% Aman | No Banned</div>
+        <h1>Stuck di Epic? <span>Gas ke Mythic Glory</span></h1>
+        <p>Joki Mobile Legends terpercaya. Dikerjain player Mythical Immortal 500+.Winrate 85%+, login cuma 2-3 jam/hari. Ada garansi turun bintang.</p>
+        <a href="#order" class="btn"><i class="fa-brands fa-whatsapp"></i>Order Joki Sekarang</a>
+      </div>
+    </section>
+
+    <!-- PAKET -->
+    <section id="paket" style="background: #0d1321;">
+      <div class="container">
+        <h2 class="section-title">Paket Joki <span>Rank</span></h2>
+        <p class="section-subtitle">Harga per bintang. Makin tinggi rank makin murah per bintang. Nego partai besar bisa.</p>
+        <div class="paket-grid">
+          
+          <div class="paket-card">
+            <div class="rank-icon rank-epic"><i class="fa-solid fa-gem"></i></div>
+            <h3>Epic - Legend</h3>
+            <p class="paket-desc">Buat keluar dari neraka Epic. Lawan masih ngaco.</p>
+            <div class="harga">4rb <span>/ bintang</span></div>
+            <ul class="fitur">
+              <li><i class="fa-solid fa-check"></i>Winrate 80-90%</li>
+              <li><i class="fa-solid fa-check"></i>Request hero/role</li>
+              <li><i class="fa-solid fa-check"></i>1-2 hari kelar</li>
+            </ul>
+          </div>
+
+          <div class="paket-card popular">
+            <div class="popular-tag">PALING LAKU</div>
+            <div class="rank-icon rank-legend"><i class="fa-solid fa-dragon"></i></div>
+            <h3>Legend - Mythic</h3>
+            <p class="paket-desc">Rank paling keras. Butuh mental + mekanik dewa.</p>
+            <div class="harga">5rb <span>/ bintang</span></div>
+            <ul class="fitur">
+              <li><i class="fa-solid fa-check"></i>Winrate 75-85%</li>
+              <li><i class="fa-solid fa-check"></i>Free MMR hero</li>
+              <li><i class="fa-solid fa-check"></i>Live streaming</li>
+              <li><i class="fa-solid fa-check"></i>2-4 hari kelar</li>
+            </ul>
+          </div>
+
+          <div class="paket-card">
+            <div class="rank-icon rank-mythic"><i class="fa-solid fa-trophy"></i></div>
+            <h3>Mythic Grading</h3>
+            <p class="paket-desc">Push point Mythic 0 → 50. Syarat masuk leaderboard.</p>
+            <div class="harga">8rb <span>/ 50 point</span></div>
+            <ul class="fitur">
+              <li><i class="fa-solid fa-check"></i>Dikerjain Top Global</li>
+              <li><i class="fa-solid fa-check"></i>Winrate 70%+</li>
+              <li><i class="fa-solid fa-check"></i>Garansi turun point</li>
+              <li><i class="fa-solid fa-check"></i>3-5 hari kelar</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section id="keunggulan">
+      <div class="container">
+        <h2 class="section-title">Kenapa Joki Di <span>Kita</span>?</h2>
+        <p class="section-subtitle">Bukan joki abal-abal. Akun lu aman, rank lu naik.</p>
+        <div class="benefit-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3>100% Aman</h3>
+            <p>Login pake VPN, off jam aneh. Ga pake cheat/script. Udah 2000+ akun aman.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fa-solid fa-bolt"></i></div>
+            <h3>Proses Cepat</h3>
+            <p>Joki on 12 jam/hari. Epic ke Legend 1 hari kelar. Ga dianggurin.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fa-solid fa-rotate-left"></i></div>
+            <h3>Garansi Turun Bintang</h3>
+            <p>Kalo turun 3+ bintang, kita balikin gratis sampe rank awal. SS bukti wajib.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon"><i class="fa-solid fa-video"></i></div>
+            <h3>Bisa Di-stream</h3>
+            <p>Mau liat kita main? Bisa request live di Discord/YouTube. Biar ga curiga.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM ORDER -->
+    <section id="order" style="background: #0d1321;">
+      <div class="container">
+        <h2 class="section-title">Order Joki <span>Sekarang</span></h2>
+        <p class="section-subtitle">Isi data, langsung chat WA. Mimin bales < 5 menit</p>
+        <div class="form-card">
+          <form id="orderForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Nickname ML</label>
+                <input type="text" id="nickname" placeholder="Contoh: RRQ Lemon" required>
+              </div>
+              <div class="form-group">
+                <label>ID Server</label>
+                <input type="text" id="idserver" placeholder="Contoh: 12345678 (1234)" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Rank Sekarang</label>
+                <select id="rankSekarang" required>
+                  <option value="">Pilih rank...</option>
+                  <option value="Epic">Epic</option>
+                  <option value="Legend">Legend</option>
+                  <option value="Mythic">Mythic</option>
+                  <option value="Mythic Honor">Mythic Honor</option>
+                  <option value="Mythic Glory">Mythic Glory</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Rank Tujuan</label>
+                <select id="rankTujuan" required>
+                  <option value="">Pilih tujuan...</option>
+                  <option value="Legend">Legend</option>
+                  <option value="Mythic">Mythic</option>
+                  <option value="Mythic Honor">Mythic Honor</option>
+                  <option value="Mythic Glory">Mythic Glory</option>
+                  <option value="Mythic Immortal">Mythic Immortal</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Jumlah Bintang/Point</label>
+                <input type="number" id="jumlah" placeholder="Contoh: 5" min="1" required>
+              </div>
+              <div class="form-group">
+                <label>Request Hero/Role</label>
+                <input type="text" id="request" placeholder="Contoh: Ling, Gold Lane">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-submit">
+              <i class="fa-brands fa-whatsapp"></i> Kirim Order ke WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI -->
+    <section>
+      <div class="container">
+        <h2 class="section-title">Testimoni <span>Real Player</span></h2>
+        <p class="section-subtitle">Udah 2000+ akun naik rank. Ini kata mereka.</p>
+        <div class="testi-grid">
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="testi-avatar">A</div>
+              <div>
+                <div class="testi-name">Aril_Savage</div>
+                <div class="testi-rank">Epic II → Mythic</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"Stuck Epic 3 season anjir. Joki disini 2 hari langsung Mythic. WR 88%. Ga nyesel coy, aman banget."</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="testi-avatar">D</div>
+              <div>
+                <div class="testi-name">DindaXavier</div>
+                <div class="testi-rank">Legend I → Glory 51</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"Ambil paket Mythic Grading. 3 hari kelar 50 point. Dikasih live stream juga. Jokinya ramah, pro Ling."</p>
+          </div>
+          <div class="testi-card">
+            <div class="testi-header">
+              <div class="testi-avatar">R</div>
+              <div>
+                <div class="testi-name">RexxyTopGlobal</div>
+                <div class="testi-rank">Mythic 20 → Immortal</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="testi-text">"Cari joki buat push Immortal susah. Disini ada. Seminggu kelar. Sempat turun 3 point langsung diganti. Trusted!"</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 JokiWildstore.| Rank naik, mental aman.<br>
+      *Tidak berafiliasi dengan Moonton. Akun aman selama tidak share ke orang lain.*
+    </div>
+  </footer>
+
+  <script>
+    // GANTI NOMOR WA LU DI SINI - PAKAI 62
+    const nomorWA = "6285642160551";
+    
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const nickname = document.getElementById('nickname').value;
+      const idserver = document.getElementById('idserver').value;
+      const rankSekarang = document.getElementById('rankSekarang').value;
+      const rankTujuan = document.getElementById('rankTujuan').value;
+      const jumlah = document.getElementById('jumlah').value;
+      const request = document.getElementById('request').value || "Tidak ada";
+      
+      let pesan = `*ORDER JOKI MLBB*%0A%0A`;
+      pesan += `Nickname: ${nickname}%0A`;
+      pesan += `ID Server: ${idserver}%0A`;
+      pesan += `Rank: ${rankSekarang} → ${rankTujuan}%0A`;
+      pesan += `Jumlah: ${jumlah} bintang/point%0A`;
+      pesan += `Request: ${request}%0A%0A`;
+      pesan += `Mohon info total harga + rekening ya min 🙏`;
+      
+      window.open(`https://wa.me/${nomorWA}?text=${pesan}`, '_blank');
+    });
+  </script>
+</body>
+</html>
